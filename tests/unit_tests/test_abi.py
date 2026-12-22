@@ -724,3 +724,16 @@ class TestABIInteraction(unittest.TestCase):
             [m.get_signature() for m in c.methods],
             ["add(uint64,uint64)void", "multiply(uint64,uint64)void"],
         )
+
+
+class TestABIBoolRejection(unittest.TestCase):
+    def test_numeric_abi_types_reject_bool(self):
+        for abi_type in (UintType(8), UfixedType(8, 1), ByteType()):
+            for val in (True, False):
+                with self.assertRaises(error.ABIEncodingError):
+                    abi_type.encode(val)
+
+        with self.assertRaises(error.ABITypeError):
+            UintType(True)
+        with self.assertRaises(error.ABITypeError):
+            UfixedType(8, True)
