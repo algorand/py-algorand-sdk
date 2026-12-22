@@ -36,7 +36,7 @@ class ByteType(ABIType):
         Returns:
             bytes: encoded bytes of the uint8
         """
-        if not isinstance(value, int) or value < 0 or value > 255:
+        if isinstance(value, bool) or not isinstance(value, int) or value < 0 or value > 255:
             raise error.ABIEncodingError(
                 "value {} cannot be encoded into a byte".format(value)
             )

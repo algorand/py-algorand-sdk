@@ -19,7 +19,7 @@ class UfixedType(ABIType):
 
     def __init__(self, type_size: int, type_precision: int) -> None:
         if (
-            not isinstance(type_size, int)
+            isinstance(type_size, bool) or not isinstance(type_size, int)
             or type_size % 8 != 0
             or type_size < 8
             or type_size > 512
@@ -28,7 +28,7 @@ class UfixedType(ABIType):
                 "unsupported ufixed bitSize: {}".format(type_size)
             )
         if (
-            not isinstance(type_precision, int)
+            isinstance(type_precision, bool) or not isinstance(type_precision, int)
             or type_precision > 160
             or type_precision < 1
         ):
@@ -68,7 +68,7 @@ class UfixedType(ABIType):
             bytes: encoded bytes of the ufixed numerator
         """
         if (
-            not isinstance(value, int)
+            isinstance(value, bool) or not isinstance(value, int)
             or value >= (2**self.bit_size)
             or value < 0
         ):
